@@ -1,0 +1,154 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 16px 32px;
+  min-height: 100svh;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.app-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #374151;
+  letter-spacing: 0.05em;
+}
+
+/* --- Circular Timer --- */
+.timer-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-svg {
+  filter: drop-shadow(0 4px 16px rgba(107, 174, 214, 0.25));
+}
+
+/* --- Controls --- */
+.controls {
+  display: flex;
+  gap: 16px;
+}
+
+.ctrl-btn {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  min-width: 120px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ctrl-btn:active {
+  transform: scale(0.96);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ctrl-btn.start {
+  background: #6baed6;
+  color: #fff;
+}
+
+.ctrl-btn.pause {
+  background: #f97316;
+  color: #fff;
+}
+
+.ctrl-btn.reset {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* --- Time Picker --- */
+.time-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.preset-btn {
+  padding: 14px 0;
+  border: 2px solid #d1d5db;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.preset-btn:hover:not(:disabled),
+.preset-btn:active:not(:disabled) {
+  border-color: #6baed6;
+  background: #eff8ff;
+}
+
+.preset-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.custom-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.custom-field {
+  width: 80px;
+  padding: 12px;
+  border: 2px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 18px;
+  text-align: center;
+  color: #374151;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.custom-field:focus {
+  border-color: #6baed6;
+}
+
+.custom-field:disabled {
+  opacity: 0.4;
+}
+
+.custom-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #6baed6;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.custom-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
