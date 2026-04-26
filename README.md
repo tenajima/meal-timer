@@ -1,16 +1,80 @@
-# React + Vite
+# ごはんタイマー
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+食事中に残り時間を視覚的に確認できるタイマーアプリです。円形アークが減っていく様子で、子どもでも直感的に時間を把握できます。
 
-Currently, two official plugins are available:
+**URL**: https://tenajima.github.io/meal-timer/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 使い方
 
-## React Compiler
+### 1. 時間を設定する
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+画面下部のボタンで時間を選びます。
 
-## Expanding the ESLint configuration
+| ボタン | 時間 |
+|--------|------|
+| 10分   | 10分 |
+| 15分   | 15分（デフォルト） |
+| 20分   | 20分 |
+| 30分   | 30分 |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+上記以外の時間を使いたい場合は、入力欄に分数を入力して「セット」を押してください（1〜120分）。
+
+### 2. タイマーを開始する
+
+「スタート」ボタンを押すと円形アークが減り始めます。
+
+- **一時停止**: 「一時停止」ボタンで止められます
+- **再開**: 「再開」ボタンで続きから再開できます
+- **リセット**: 「リセット」ボタンで最初からやり直せます
+
+### 3. タイムアップ
+
+残り時間が0になると：
+- 「おわり！」と表示される
+- ビープ音が3回鳴る
+
+## 色の変化
+
+| 残り時間 | アークの色 |
+|----------|-----------|
+| 25%以上  | 青（通常） |
+| 25%以下  | オレンジ（もうすぐ） |
+| 0（終了）| 赤        |
+
+## スマホ・タブレットへのインストール
+
+ブラウザからホーム画面に追加するとアプリのように使えます。
+
+### iPad（Safari）
+1. Safariで https://tenajima.github.io/meal-timer/ を開く
+2. 画面下部の共有ボタン（□↑）をタップ
+3. 「ホーム画面に追加」を選択
+
+### Android（Chrome）
+1. Chromeで https://tenajima.github.io/meal-timer/ を開く
+2. 右上のメニュー（⋮）をタップ
+3. 「ホーム画面に追加」を選択
+
+---
+
+## 開発
+
+```bash
+# 依存関係のインストール
+npm install --legacy-peer-deps
+
+# 開発サーバー起動
+npm run dev
+
+# ビルド
+npm run build
+```
+
+`main` ブランチにpushすると GitHub Actions が自動でビルド・デプロイします。
+
+## セキュリティ
+
+- **GitHub Actions**: サプライチェーン攻撃対策としてアクションをコミットSHAでピン留めしています
+- **本番依存関係**: `react` と `react-dom` のみ。外部CDNは使用していません
+- **ビルド依存関係の脆弱性**: `serialize-javascript`（`vite-plugin-pwa` 経由）に既知の脆弱性がありますが、ビルド時のみに使われるツールです。デプロイされるアプリ（`dist/`）には含まれません。自分のファイルのみを処理するため実際のリスクは非常に低いです
+- **`package-lock.json` をコミット管理**: インストールされるパッケージのハッシュを固定し、再現性を保証しています
