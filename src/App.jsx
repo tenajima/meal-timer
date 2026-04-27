@@ -5,12 +5,12 @@ import { Controls } from './components/Controls'
 import './App.css'
 
 function App() {
-  const { remaining, status, progress, setTime, start, pause, reset } = useTimer()
+  const { remaining, totalSeconds, status, progress, setTime, start, pause, reset } = useTimer()
 
   return (
     <div className="app">
       <h1 className="app-title">ごはんタイマー</h1>
-      <CircularTimer progress={progress} status={status} remaining={remaining} />
+      <CircularTimer progress={progress} status={status} totalSeconds={totalSeconds} />
       <Controls
         status={status}
         onStart={start}

@@ -59,5 +59,5 @@ export function useTimer() {
 
   const progress = totalSeconds > 0 ? remaining / totalSeconds : 0
 
-  return { remaining, status, progress, setTime, start, pause, reset }
+  return { remaining, totalSeconds, status, progress, setTime, start, pause, reset }
 }
